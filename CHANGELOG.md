@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- The color standard is never assumed. `nyr.standardOf(doc)` reads an existing cable's
+  standard, else the project's `settings.fiber.standard` from the page, so an empty enclosure
+  in a project on another standard gets the right one; the references and /agents.md stop
+  calling `tia598` the usual one. A project may be on any standard its settings page lists.
+
 ## 0.1.2
 
 - The plan step says what destructive means: existing data is never a placeholder, whatever

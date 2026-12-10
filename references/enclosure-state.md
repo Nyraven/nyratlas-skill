@@ -23,7 +23,7 @@ Every component inside an enclosure is a "cable": fiber cables, splitters and OL
 | `sortOrder` | no | integer from 0: the order down its side |
 | `label` | no | string up to 80, or `null`. Labels are optional; leave `null` rather than invent one. |
 | `fiberCount` | fiber cables | 12, 24, 48, 72, 96, 144, 288 and so on |
-| `standard` | fiber cables | the color standard key; copy an existing cable's or the project's (`tia598` is the usual one) |
+| `standard` | fiber cables | the color standard key: `window.nyr.standardOf(doc)` (an existing cable's, else the project's `settings.fiber.standard` from the page). Never assume `tia598`; a project may be on any standard the settings page lists. |
 | `state` | no | `planned` or `draft`; absent means installed. `draft` needs `canEditDrafts`. |
 | `config` | by type | see below |
 
@@ -89,7 +89,7 @@ strand 1, through the helper from `scripts/save-state.js`:
 await window.nyr.save(mapUlid, nodeUlid, doc => {
     const id = window.nyr.nextCableId(doc);
     doc.cables.push({ id, type: 'fiber_cable', side: 'right', sortOrder: window.nyr.nextSortOrder(doc, 'right'),
-                      label: null, fiberCount: 12, standard: window.nyr.standardOf(doc) ?? 'tia598' });
+                      label: null, fiberCount: 12, standard: window.nyr.standardOf(doc) });
     doc.splices.push({ id: window.nyr.nextSpliceId(doc), fromCableId: 1, fromFiber: 1, toCableId: id, toFiber: 1 });
     return doc;
 });

@@ -3,7 +3,7 @@ name: nyratlas
 description: Read and edit a NyrAtlas outside-plant fiber project through the person's own signed-in browser tab. Use when asked to look at or change enclosures, cables, splices, splitters, trunks, planned or installed work, or history in a NyrAtlas project, or to bring a project into NyrAtlas from another tool. Needs a browser tool that can run JavaScript in the tab where the person is signed in to NyrAtlas; without one, the skill can still write a plan for the person to paste. If NyrAtlas is one of your MCP servers (tools like list-projects and save-enclosure), use those tools instead and read /mcp.md; this skill is for working without a token.
 license: Proprietary. Free to install and use with NyrAtlas; see LICENSE.md.
 metadata:
-  version: 0.1.2
+  version: 0.1.3
   homepage: https://nyratlas.com/skill/SKILL.md
   contract: https://nyratlas.com/agents.md
   repository: https://github.com/Nyraven/nyratlas-skill

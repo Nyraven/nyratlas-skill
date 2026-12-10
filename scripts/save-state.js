@@ -17,7 +17,7 @@
 //   nyr.nextCableId(doc)            cable_seq + 1, never a reused id
 //   nyr.nextSpliceId(doc)           highest splice id + 1
 //   nyr.nextSortOrder(doc, side)    the next position down that side
-//   nyr.standardOf(doc)             the color standard the enclosure's fiber cables use, or null
+//   nyr.standardOf(doc)             the color standard the enclosure's fiber cables use, else the project's (from the page), or null
 (() => {
     const nyr = window.nyr ?? (window.nyr = {});
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -26,7 +26,11 @@
     nyr.nextCableId   = (doc) => Math.max(doc.cable_seq ?? 0, ...doc.cables.map(c => c.id), 0) + 1;
     nyr.nextSpliceId  = (doc) => Math.max(0, ...doc.splices.map(s => s.id ?? 0)) + 1;
     nyr.nextSortOrder = (doc, side) => Math.max(-1, ...doc.cables.filter(c => c.side === side).map(c => c.sortOrder ?? 0)) + 1;
-    nyr.standardOf    = (doc) => doc.cables.find(c => (c.type ?? 'fiber_cable') === 'fiber_cable' && c.standard)?.standard ?? null;
+    // The enclosure's own cables first; an empty enclosure takes the project's setting from the
+    // page (settings.fiber.standard, the settings pyramid resolved for this project). Never a
+    // literal: the project may be on any of the standards the settings page lists.
+    nyr.standardOf    = (doc) => doc.cables.find(c => (c.type ?? 'fiber_cable') === 'fiber_cable' && c.standard)?.standard
+        ?? (() => { try { return nyr.page?.().props?.settings?.fiber?.standard ?? null; } catch { return null; } })();
 
     nyr.save = async (map, node, change) => {
         const path = `/map/${map}/enclosure/${node}/state`;
