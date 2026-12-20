@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- The company is named Nyraven in the license and the plugin manifests.
+
 ## 0.1.3
 
 - The color standard is never assumed. `nyr.standardOf(doc)` reads an existing cable's
