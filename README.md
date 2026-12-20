@@ -55,4 +55,4 @@ use Help inside NyrAtlas.
 
 ## License
 
-Proprietary. Free to install and use with NyrAtlas. Copyright Nyraven LLC.
+Proprietary. Free to install and use with NyrAtlas. Copyright Nyraven.
